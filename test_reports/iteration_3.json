@@ -1,0 +1,47 @@
+{
+  "summary": "Backend: 30/31 moderation + admin tests PASS (see test_moderation_admin.py). 1 failure — leetspeak variant 'f@ck' is NOT rejected because the normaliser maps @->a (turns 'f@ck' into 'fack'). Frontend: admin dashboard -> admin-users tabs (ALL/TRAINERS/CLIENTS) render, trainer earnings pills (SESSIONS/GROSS/FEE 10%/NET) visible, trash button on trainer & client rows (10 trash buttons on TRAINERS tab, none on ADMIN rows). Rules screen with all 6 sections (Respect/Authenticity/Payments/Privacy/Community/Enforcement) renders from /rules. Chat screen send icon is paper-plane (confirmed visually). Community shows trash icon on posts for admin. Signup with name 'ATHLEN' returns 400 from backend but the frontend Alert.alert() is a NO-OP on React Native Web preview so the user gets no visible feedback — likely fine on native builds but should be verified.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "POST /api/messages, /api/posts, /api/posts/{id}/comments (profanity filter)",
+        "issue": "Leetspeak variant 'f@ck' is not caught. _normalise() maps @->a so 'f@ck' becomes 'fack' which is not in the profanity list. Review request explicitly called this out. Suggested fix: also test the substring 'fck' after stripping vowels, OR add 'fack' to the list, OR change @ substitution to also try mapping @->u for f@ck / s@ck patterns, OR strip vowels for a second-pass compact check. See /app/backend/server.py lines 66-87."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "signup.tsx",
+        "issue": "Alert.alert('This name is reserved') is a NO-OP on React Native Web preview. Backend rejects with 400 but the web user gets no visible feedback (form stays as-is, no toast/inline error). Works on native builds. If web preview is a supported surface, wrap alerts in a cross-platform helper or show inline error text. See /app/frontend/app/signup.tsx around the register error handler.",
+        "testID": "signup-submit",
+        "priority": "medium"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_moderation_admin.py",
+    "/app/test_reports/pytest/pytest_moderation.xml"
+  ],
+  "action_items": [
+    "Fix profanity normaliser so leetspeak 'f@ck' is caught (@ ambiguity — also try substituting @->u for the compact check, or add explicit variants).",
+    "Make Alert.alert cross-platform so signup error 'This name is reserved' is visible on web preview (use a shared toast/modal helper or window.alert fallback on web)."
+  ],
+  "critical_code_review_comments": [
+    "server.py is 1751 lines — recommend splitting into routers (auth, trainers, bookings, messages, community, admin) for maintainability.",
+    "admin cascade delete does not remove password_resets or phone_shares rows referencing the deleted user_id. Not blocking but should be added for full cleanup.",
+    "The RESERVED_NAMES list should probably also block 'athlen support' with '.' variants; currently only exact-trimmed lowercase match is used which is fine but consider substring 'athlen' inside names (e.g. 'ATHLEN Pro') is not blocked."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_moderation_admin.py (new)"
+  ],
+  "success_rate": {"backend": "96.7% (30/31)", "frontend": "6/7 flows verified"},
+  "seed_data_creation": "Created ephemeral clients via /api/auth/register (TEST_ prefixed) and cleaned them up via /api/admin/users delete. Test posts created and deleted via /api/admin/posts.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Re-run /app/backend/tests/test_moderation_admin.py after main agent patches the profanity normaliser and Alert.alert web fallback. Admin creds: admin@athlen.pk/Athlen@2026, trainer: ali.raza@athlen.pk/Trainer@2026. On web preview, Alert.alert is a no-op; watch for that when validating signup error UX.",
+  "rca_of_issue": "Leetspeak 'f@ck' fails because _normalise() unconditionally maps @->a. In the compact substring pass, 'fack' does not contain any listed profanity token >=4 chars. Fix requires either (a) adding common @-vowel variants to the list, (b) doing multiple normalisation passes with @ mapping to u and a, or (c) collapsing repeated consonants / stripping vowels for a fuzzy pass. Also Alert.alert on RN Web: react-native-web's Alert.alert prints to console instead of showing a dialog; needs a Platform.OS==='web' branch."
+}

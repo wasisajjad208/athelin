@@ -1,0 +1,155 @@
+{
+  "project_name": "Athlen - Trainer & Fitness Client Platform",
+  "design_archetype": "The Performance Pro & Dark Tactical Precision",
+  "theme_mode": "Dark",
+  "typography": {
+    "logo_wordmark": {
+      "ath_part": {
+        "fontFamily": "Times New Roman",
+        "fontStyle": "italic",
+        "description": "Wordmark prefix 'Ath' rendered in classic Times New Roman Italic"
+      },
+      "len_part": {
+        "fontFamily": "Be Vietnam Pro",
+        "fontWeight": "800",
+        "description": "Wordmark suffix 'len' rendered in Be Vietnam Pro Extra Bold"
+      },
+      "letterSpacing": -0.8,
+      "note": "Preserve tight letter spacing between 'Ath' and 'len'. Logo icon/artwork colors remain completely unchanged."
+    },
+    "font_families": {
+      "heading": "Be Vietnam Pro, sans-serif",
+      "body": "Inter, system-ui, sans-serif",
+      "mono": "Space Mono, monospace"
+    },
+    "scale": {
+      "h1": { "fontSize": 28, "lineHeight": 36, "fontWeight": "800", "letterSpacing": -0.8 },
+      "h2": { "fontSize": 22, "lineHeight": 28, "fontWeight": "700", "letterSpacing": -0.5 },
+      "h3": { "fontSize": 18, "lineHeight": 24, "fontWeight": "700", "letterSpacing": -0.3 },
+      "bodyLg": { "fontSize": 15, "lineHeight": 22, "fontWeight": "500" },
+      "body": { "fontSize": 14, "lineHeight": 20, "fontWeight": "400" },
+      "small": { "fontSize": 12, "lineHeight": 16, "fontWeight": "400" },
+      "overline": { "fontSize": 10, "lineHeight": 14, "fontWeight": "700", "letterSpacing": 1.5, "textTransform": "uppercase" }
+    }
+  },
+  "colors": {
+    "bg_canvas": "#0D0E12",
+    "bg_surface": "#16181E",
+    "bg_elevated": "#1F222A",
+    "bg_interactive": "#282C37",
+    "dark_cherry": "#8B0229",
+    "plump_pink": "#B22452",
+    "blue_violet": "#4C51AF",
+    "dusty_blue": "#A6B7C7",
+    "chartreuse": "#CCD337",
+    "text_primary": "#F3F4F6",
+    "text_muted": "#A6B7C7",
+    "text_dark_on_light": "#0D0E12",
+    "border_subtle": "#282C3D",
+    "border_focus": "#B22452",
+    "error": "#EF4444",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "excluded_colors": ["#FF7A00", "Orange Lily"],
+    "gradients": {
+      "hero_accent": "linear-gradient(135deg, #8B0229 0%, #4C51AF 100%)",
+      "card_surface": "linear-gradient(180deg, #1F222A 0%, #16181E 100%)",
+      "primary_button": "linear-gradient(135deg, #B22452 0%, #8B0229 100%)",
+      "kinetic_badge": "linear-gradient(90deg, #CCD337 0%, #A6B7C7 100%)"
+    }
+  },
+  "visual_enhancers": {
+    "border_radius": {
+      "xs": 4,
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "xl": 24,
+      "full": 9999
+    },
+    "shadows": {
+      "soft_glow": "0 4px 20px rgba(139, 2, 41, 0.25)",
+      "card_ambient": "0 8px 30px rgba(0, 0, 0, 0.4)",
+      "kinetic_drop": "0 4px 14px rgba(204, 211, 55, 0.3)"
+    },
+    "glassmorphism": {
+      "background": "rgba(31, 34, 42, 0.75)",
+      "backdropFilter": "blur(16px)",
+      "border": "1px solid rgba(166, 183, 199, 0.15)"
+    }
+  },
+  "component_name": "Athlen Modern Tactical System",
+  "component_path": "/app/frontend/src/components",
+  "grids": {
+    "mobile": "1 column, 16px horizontal padding",
+    "tablet_desktop": "2-3 column responsive bento layout with 20px-24px gap",
+    "discover_map_split": "List on left (or toggle mode), Interactive Map on right or full screen map view"
+  },
+  "layouts": {
+    "header_nav": {
+      "sticky": true,
+      "height": 64,
+      "background": "rgba(13, 14, 18, 0.90)",
+      "blur": 12,
+      "zIndex": 50,
+      "contains": "Athlen Logo with exact typography, Search, Navigation Links, Profile / Notification Avatar"
+    },
+    "own_trainer_profile": {
+      "rule": "When a trainer views their OWN profile (from feed, discover, or profile tab), show 'Your Profile / Edit' in top right. DO NOT display the 'Book Session' button."
+    },
+    "trainer_monthly_dashboard": {
+      "rule": "Monthly dashboard for trainers must display clear metric cards for: Active Clients, Ongoing Packages, and Completed Packages with revenue summaries."
+    },
+    "client_booking_package_flow": {
+      "rule": "Clients select 4 / 6 / 12-session packages with multi-date and time slot pickers. The price is set as ONE lump-sum total payment set by the trainer."
+    },
+    "discover_venue_map": {
+      "rule": "Discover Map mode must plot ACTUAL coach-linked gyms, studios, and football grounds, not arbitrary nearby businesses."
+    }
+  },
+  "motion": {
+    "button_press": "scale(0.97) transition 150ms ease-out",
+    "card_hover": "translateY(-2px) border highlight transition 200ms ease",
+    "modal_entrance": "fade-in + slide-up 250ms cubic-bezier(0.16, 1, 0.3, 1)"
+  },
+  "accessibility": {
+    "contrast_ratio": "Minimum 4.5:1 for body text against dark canvas (#0D0E12)",
+    "focus_state": "2px solid #CCD337 outline with 2px offset",
+    "test_id_required": true
+  },
+  "media": {
+    "hero_overlay": "linear-gradient(180deg, rgba(13,14,18,0.4) 0%, rgba(13,14,18,0.95) 100%)"
+  },
+  "3d_libraries": {
+    "status": "Not required for core performance screens; lightweight canvas maps and SVG icons preferred for sub- second mobile responsiveness."
+  },
+  "image_urls": {
+    "logo_revised": "https://customer-assets-gfyr7b9c.emergentagent.net/job_trainer-connect-87/artifacts/d34c443a2273146e_logo%204.png",
+    "trainers": [
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=600&q=80"
+    ],
+    "venues": [
+      "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=600&q=80"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Update /app/frontend/src/theme.ts to reflect the new Dark Tactical palette: canvas #0D0E12, surface #16181E, Dark Cherry #8B0229, Plump Pink #B22452, Blue Violet #4C51AF, Dusty Blue #A6B7C7, Chartreuse #CCD337.",
+    "Completely remove 'Orange Lily' (#FF7A00) from all components, badges, buttons, and theme constants.",
+    "Update AthlenLogo component to render 'Ath' in Times New Roman Italic and 'len' in Be Vietnam Pro Extra Bold with tight letter spacing. Use revised logo URL for image mark.",
+    "Update corners from 0px angular rectangles to rounded cards (radius md: 12px, lg: 16px, xl: 24px) with 1px subtle dark borders (#282C3D) and smooth dark surface gradients.",
+    "Ensure trainer viewing their own profile sees 'Your Profile / Edit' in the top right header/actions and NO 'Book Session' button.",
+    "Ensure trainer monthly view displays stats for clients, ongoing packages, and completed packages.",
+    "Ensure client booking flow supports 4, 6, and 12-session package selection, multi-date/time slot selection, and one single lump-sum payment.",
+    "Ensure Discover Map view displays only actual coach-linked gyms, studios, and football grounds.",
+    "Attach data-testid attributes to all interactive elements and buttons."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": {
+    "avoid_ai_slop": true,
+    "no_orange_lily": true,
+    "no_transparent_dropdown_headers": true,
+    "data_testid_mandatory": true
+  }
+}
